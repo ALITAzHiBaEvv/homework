@@ -3,8 +3,7 @@ const gmailInput = document.querySelector('#gmail_input');
 const gmailButton = document.querySelector('#gmail_button');
 const gmailResult = document.querySelector('#gmail_result');
 
-const regExp = /^(?=.*[a-zA-Z])[a-zA-Z0-9._%+-]{4,}@gmail\.com$/
-
+const regExp = /^(?=.*[a-zA-Z])[a-zA-Z0-9._%+-]{4,}@gmail\.com$/;
 
 gmailButton.onclick = () => {
     if (regExp.test(gmailInput.value.trim())) {
@@ -15,24 +14,63 @@ gmailButton.onclick = () => {
         gmailResult.style.color = 'red';
     }
 };
+
 // 2-КРАСНЫЙ КВАДРАТ 
-const parentBlock = document.querySelector('.parent_block');
-const childBlock = document.querySelector('.child_block');
+const parentBlock = document.querySelector('.parent_block')
+const childBlock = document.querySelector('.child_block')
 
-let positionX = 0;
+let positionX = 0
+let positionY = 0
 
-const maxParentWidth = parentBlock.clientWidth; 
-const childWidth = childBlock.clientWidth;
+const totalWayWidth = parentBlock.clientWidth - childBlock.offsetWidth
+const totalWayHeight = parentBlock.clientHeight - childBlock.offsetHeight
 
-const maxDistance = maxParentWidth - childWidth - 2;
+const moveBlockFunction = () => {
+    if (positionX < totalWayWidth && positionY === 0) {
+        positionX++
+        childBlock.style.left = `${positionX}px`
+    } else if (positionX === totalWayWidth && positionY < totalWayHeight) {
+        positionY++
+        childBlock.style.top = `${positionY}px`
+    } else if (positionX > 0 && positionY === totalWayHeight) {
+        positionX--
+        childBlock.style.left = `${positionX}px`
+    } else if (positionX === 0 && positionY > 0) {
+        positionY--
+        childBlock.style.top = `${positionY}px`
+    }
 
-const moveChildBlock = () => {
-    if (positionX < maxDistance) {
-        positionX++; 
-        childBlock.style.left = `${positionX}px`; 
-        
-        requestAnimationFrame(moveChildBlock);
+    requestAnimationFrame(moveBlockFunction)
+}
+
+moveBlockFunction()
+
+// 3-СЕКУНДОМЕР
+const secondsBlock = document.querySelector('#seconds');
+const startButton = document.querySelector('#start');
+const stopButton = document.querySelector('#stop');
+const resetButton = document.querySelector('#reset');
+
+let timer = null;
+let count = 0;
+
+startButton.onclick = () => {
+    if (timer === null) {
+        timer = setInterval(() => {
+            count++;
+            secondsBlock.innerHTML = count;
+        }, 1000);
     }
 };
 
-moveChildBlock();
+stopButton.onclick = () => {
+    clearInterval(timer);
+    timer = null; 
+};
+
+resetButton.onclick = () => {
+    clearInterval(timer);
+    timer = null;
+    count = 0;
+    secondsBlock.innerHTML = count; 
+};
