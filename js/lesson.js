@@ -16,3 +16,58 @@ phoneButton.onclick = () => {
 
     }
 }
+//TAB SLIDER
+
+const tabContentBlocks = document.querySelectorAll('.tab_content_block')
+const tabContentItems = document.querySelectorAll('.tab_content_item')
+const tabsParent = document.querySelector('.tab_content_items')
+
+const hideTabContent = () => {
+    tabContentBlocks.forEach((tabContent) => {
+        tabContent.style.display = 'none'
+    })
+    tabContentItems.forEach((tabItem) => {
+        tabItem.classList.remove('tab_content_item_active')
+    })
+}
+
+const showTabContent = (i = 0) => {
+    tabContentBlocks[i].style.display = 'block' 
+    tabContentItems[i].classList.add('tab_content_item_active')
+}
+
+hideTabContent()
+showTabContent()
+
+let currentSlide = 0
+let sliderTimer = null
+
+const autoSlider = () => {
+    sliderTimer = setInterval(() => {
+        hideTabContent()
+        currentSlide++
+        
+        if (currentSlide >= tabContentBlocks.length) {
+            currentSlide = 0
+        }
+        
+        showTabContent(currentSlide)
+    }, 3000) 
+}
+
+autoSlider() 
+
+tabsParent.onclick = (event) => {
+    if (event.target.classList.contains('tab_content_item')) {
+        tabContentItems.forEach((tabItem, tabIndex) => {
+            if (event.target === tabItem) {
+                clearInterval(sliderTimer)
+                
+                hideTabContent()
+                showTabContent(tabIndex)
+                
+                currentSlide = tabIndex
+            }
+        })
+    }
+}

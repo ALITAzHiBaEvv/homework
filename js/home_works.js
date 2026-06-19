@@ -74,3 +74,34 @@ resetButton.onclick = () => {
     count = 0;
     secondsBlock.innerHTML = count; 
 };
+//auto tab slider
+const modal = document.querySelector('.modal');
+const closeModalBtn = document.querySelector('.modal_close');
+
+function openModal() {
+    modal.style.display = 'block';
+    clearTimeout(modalTimer);
+}
+
+function closeModal() {
+    modal.style.display = 'none';
+}
+
+closeModalBtn.addEventListener('click', closeModal);
+
+modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+        closeModal();
+    }
+});
+
+const modalTimer = setTimeout(openModal, 10000);
+
+
+function showModalOnScroll() {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1) {
+        openModal();
+        window.removeEventListener('scroll', showModalOnScroll);
+    }
+}
+window.addEventListener('scroll', showModalOnScroll);
