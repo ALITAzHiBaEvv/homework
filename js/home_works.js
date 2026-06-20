@@ -16,34 +16,34 @@ gmailButton.onclick = () => {
 };
 
 // 2-КРАСНЫЙ КВАДРАТ 
-const parentBlock = document.querySelector('.parent_block')
-const childBlock = document.querySelector('.child_block')
+const parentBlock = document.querySelector('.parent_block');
+const childBlock = document.querySelector('.child_block');
 
-let positionX = 0
-let positionY = 0
+let positionX = 0;
+let positionY = 0;
 
-const totalWayWidth = parentBlock.clientWidth - childBlock.offsetWidth
-const totalWayHeight = parentBlock.clientHeight - childBlock.offsetHeight
+const totalWayWidth = parentBlock.clientWidth - childBlock.offsetWidth;
+const totalWayHeight = parentBlock.clientHeight - childBlock.offsetHeight;
 
 const moveBlockFunction = () => {
     if (positionX < totalWayWidth && positionY === 0) {
-        positionX++
-        childBlock.style.left = `${positionX}px`
+        positionX++;
+        childBlock.style.left = `${positionX}px`;
     } else if (positionX === totalWayWidth && positionY < totalWayHeight) {
-        positionY++
-        childBlock.style.top = `${positionY}px`
+        positionY++;
+        childBlock.style.top = `${positionY}px`;
     } else if (positionX > 0 && positionY === totalWayHeight) {
-        positionX--
-        childBlock.style.left = `${positionX}px`
+        positionX--;
+        childBlock.style.left = `${positionX}px`;
     } else if (positionX === 0 && positionY > 0) {
-        positionY--
-        childBlock.style.top = `${positionY}px`
+        positionY--;
+        childBlock.style.top = `${positionY}px`;
     }
 
-    requestAnimationFrame(moveBlockFunction)
-}
+    requestAnimationFrame(moveBlockFunction);
+};
 
-moveBlockFunction()
+moveBlockFunction();
 
 // 3-СЕКУНДОМЕР
 const secondsBlock = document.querySelector('#seconds');
@@ -74,34 +74,53 @@ resetButton.onclick = () => {
     count = 0;
     secondsBlock.innerHTML = count; 
 };
-//auto tab slider
-const modal = document.querySelector('.modal');
-const closeModalBtn = document.querySelector('.modal_close');
 
-function openModal() {
-    modal.style.display = 'block';
-    clearTimeout(modalTimer);
+
+const charactersList = document.querySelector('.characters-list');
+
+//Запрос на characters.json и создание карточек 
+function getCharacters() {
+    const request = new XMLHttpRequest();
+    request.open('GET', '../data/characters.json');
+    request.setRequestHeader('Content-type', 'application/json');
+    request.send();
+
+    request.addEventListener('load', () => {
+        if (request.status === 200) {
+            const data = JSON.parse(request.response);
+
+            charactersList.innerHTML = '';
+            data.forEach(character => {
+                const card = document.createElement('div');
+                card.classList.add('character-card');
+
+                card.innerHTML = `
+                    <div class="character-photo">
+                        <img src="${character.photo}" alt="${character.name}">
+                    </div>
+                    <h4>${character.name}</h4>
+                    <p>Возраст: ${character.age}</p>
+                `;
+                charactersList.append(card);
+            });
+        }
+    });
 }
 
-function closeModal() {
-    modal.style.display = 'none';
+//Запрос на bio.json
+function getBioData() {
+    const request = new XMLHttpRequest();
+    request.open('GET', '../data/bio.json');
+    request.setRequestHeader('Content-type', 'application/json');
+    request.send();
+
+    request.addEventListener('load', () => {
+        if (request.status === 200) {
+            const data = JSON.parse(request.response);
+            console.log(data); 
+        }
+    });
 }
 
-closeModalBtn.addEventListener('click', closeModal);
-
-modal.addEventListener('click', (event) => {
-    if (event.target === modal) {
-        closeModal();
-    }
-});
-
-const modalTimer = setTimeout(openModal, 10000);
-
-
-function showModalOnScroll() {
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1) {
-        openModal();
-        window.removeEventListener('scroll', showModalOnScroll);
-    }
-}
-window.addEventListener('scroll', showModalOnScroll);
+getCharacters();
+getBioData();

@@ -1,0 +1,14 @@
+{
+  "name": "John",
+  "surname": "Wick",
+  "age": 42,
+  "bio": "Джон был наемным убийцей",
+  "favoriteColors": ["black", "red"],
+  "address": {
+    "street": "Continental St",
+    "number": 123
+  },
+  "isMarried": false,
+  "hasCar": true,
+  "height": 180.12
+}
